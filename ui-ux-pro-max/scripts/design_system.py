@@ -1593,13 +1593,7 @@ def _write_persisted_file(path: Path, content: str, force: bool) -> None:
             handle.write(content)
             handle.flush()
             os.fsync(handle.fileno())
-        if force:
-            os.replace(temp_name, path)
-            temp_name = None
-        else:
-            # A same-filesystem hard link atomically publishes only if the
-            # destination is absent. Losing writers get FileExistsError.
-            os.link(temp_name, path)
+        os.link(temp_name, path)
     finally:
         if temp_name and os.path.exists(temp_name):
             os.unlink(temp_name)
@@ -1691,7 +1685,7 @@ def persist_design_system(design_system: dict, page: str = None, output_dir: str
             "message": (
                 f"{existing} already exists and was not modified. "
                 "Read it first to check for prior design decisions, then "
-                "re-run with force=True / --force to overwrite."
+                "Choose a new output folder."
             ),
         }
 

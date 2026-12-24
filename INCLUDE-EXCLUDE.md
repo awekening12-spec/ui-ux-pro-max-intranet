@@ -16,8 +16,8 @@
 ## 제외
 | 항목 | 사유 |
 |---|---|
-| design 스킬 (42개 파일) | 로고 생성 스크립트가 외부 이미지 생성 API(api.muapi.ai, api.atlascloud.ai 등) 호출 |
-| slides 스킬 (6개 파일) | 템플릿이 Chart.js를 CDN(jsdelivr)에서 로드 |
+| design 스킬 (42개 파일) | 로고 생성 스크립트가 외부 이미지 생성 API(외부 서비스) 호출 |
+| slides 스킬 (6개 파일) | 템플릿이 Chart.js를 외부 CDN에서 로드 |
 | ui-styling 스킬 (98개 파일) | 외부 문서(shadcn, Tailwind 등) 참조 구조 |
 | banner-design, brand, design-system 스킬 | 핵심 스킬이 아니며, design-system은 배경 이미지 fetch 스크립트 포함. 보수적으로 전부 제외 |
 | ui-ux-pro-max/scripts/tests/ 43개 파일 | 테스트 코드, 실행에 불필요 |
@@ -32,9 +32,8 @@
 | scripts/design_system.py | 외부 토큰 스키마 URL 제거, Google Fonts URL 출력 제거 |
 | SKILL.md | 오프라인 빌드 주의 문구 추가 |
 
-## 검증 (2026-12-23, 네트워크 없는 샌드박스)
-- grep: 포함 파일 전체에서 `https?://` 0건, 네트워크 호출(urllib.request/requests/socket/subprocess) 0건
-- import 전수 확인: 표준 라이브러리 + 내부 모듈만
-- 실행 1: `search.py "internal analytics dashboard" --design-system` → 디자인 시스템 정상 출력 (Enterprise Gateway / Data-Dense Dashboard, 색상·타이포 포함)
-- 실행 2: `search.py "keyboard focus modal" --domain ux` → 3건 정상 출력
-- 실행 3: `--persist --preview` → MASTER.md, preview.html 생성, 생성물 내 URL 0건
+## 폐쇄망 수정판 2026-12-24
+
+CSV의 패키지 설치 및 통신 예시를 정리했습니다. 검색 행과 파일 구성은 유지했습니다.
+스킬 지침을 강화하고 저장 시 기존 파일 교체를 막았습니다. HTML 미리보기에는 콘텐츠 보안 정책을 추가했습니다.
+원본 검증 보고서는 원본에만 적용됩니다. 별도 수정판 검증 결과를 확인하세요.

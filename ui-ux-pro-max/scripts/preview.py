@@ -217,6 +217,7 @@ def format_preview_html(design_system: dict) -> str:
     return f"""<!DOCTYPE html>
 <html lang="{escape(html_lang)}"{html_dir}>
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="{color_scheme}">
@@ -545,7 +546,7 @@ def write_preview_html(design_system: dict, persist: bool = False,
             "created_files": [],
             "message": (
                 f"{path} already exists and was not modified. "
-                "Re-run with force=True / --force to overwrite."
+                "Choose a new output folder."
             ),
         }
     return {

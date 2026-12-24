@@ -28,8 +28,6 @@ Persistence (Master + Overrides pattern):
                  always pass this explicitly, pointed at the project root)
   --page         Also create a page-specific override file in design-system/<project-slug>/pages/
                  Token files are master-level only; --page does not emit page-specific tokens
-  --force        Overwrite an existing MASTER.md (without this, persistence is skipped
-                 if MASTER.md already exists, so prior design decisions aren't lost)
                  With --tokens, also writes tokens.json (and tokens.css when --tokens css)
   --preview      Write preview.html for the generated system (requires --design-system).
                  With --persist, the file is written next to MASTER.md. Without --persist,
@@ -186,7 +184,7 @@ if __name__ == "__main__":
     parser.add_argument("--persist", action="store_true", help="Save design system to design-system/<project-slug>/MASTER.md (creates hierarchical structure)")
     parser.add_argument("--page", type=str, default=None, help="Create page-specific override file in design-system/<project-slug>/pages/")
     parser.add_argument("--output-dir", "-o", type=str, default=None, help="Output directory for persisted files (default: current directory -- pass this explicitly, pointed at the project root)")
-    parser.add_argument("--force", action="store_true", help="Overwrite an existing MASTER.md when persisting (default: skip if it already exists)")
+    parser.set_defaults(force=False)
     parser.add_argument("--preview", action="store_true", help="Write a self-contained preview.html of the generated design system (requires --design-system)")
     parser.add_argument("--lang", help="Set the preview language tag, e.g. ar, he, zh-Hant or zh-Hans; a Chinese script tag also selects the matching CJK font pairing (requires --design-system)")
     parser.add_argument("--direction", choices=["ltr", "rtl"], help="Set the preview text direction (requires --design-system)")
@@ -200,6 +198,8 @@ if __name__ == "__main__":
     parser.add_argument("--density", type=int, choices=range(1, 11), metavar="1-10", help="VISUAL_DENSITY dial: 1=spacious, 10=dense/dashboard; overrides the spacing scale (only with --design-system)")
 
     args = parser.parse_args()
+    if args.output_dir and args.output_dir.replace(chr(92), "/").startswith("//"):
+        parser.error("Network output paths are not allowed.")
     validate_args(parser, args)
     # Only an explicit --max-results counts as "given"; the default applies to --domain/--stack searches.
     max_results = MAX_RESULTS if args.max_results is None else args.max_results

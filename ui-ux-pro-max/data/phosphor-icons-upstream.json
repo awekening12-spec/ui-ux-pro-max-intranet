@@ -14800,8 +14800,8 @@
       "ssrImport": "import { GitPullRequest } from \"@phosphor-icons/react/ssr\""
     },
     {
-      "name": "github-logo",
-      "component": "GithubLogo",
+      "name": "repository-logo",
+      "component": "RepositoryLogo",
       "codepoint": 58742,
       "categories": [
         "brands",
@@ -14818,8 +14818,8 @@
       ],
       "publishedIn": 1.1,
       "updatedIn": 2,
-      "clientImport": "import { GithubLogo } from \"@phosphor-icons/react\"",
-      "ssrImport": "import { GithubLogo } from \"@phosphor-icons/react/ssr\""
+      "clientImport": "import { RepositoryLogo } from \"@phosphor-icons/react\"",
+      "ssrImport": "import { RepositoryLogo } from \"@phosphor-icons/react/ssr\""
     },
     {
       "name": "gitlab-logo",
